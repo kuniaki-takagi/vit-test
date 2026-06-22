@@ -1,0 +1,28 @@
+services:
+  vit-test:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    image: k-takagi/vit-test:0.1.0
+    user: "1000:1000"
+    tty: true
+    stdin_open: true
+    shm_size: '32gb'
+    command: /bin/bash
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+    volumes:
+      - ../:/workspace
+      - /mnt/wslg:/mnt/wslg
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=$DISPLAY
+      - PULSE_SERVER=$PULSE_SERVER
+      - WAYLAND_DISPLAY=$WAYLAND_DISPLAY
+      - XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR
+    working_dir: /workspace

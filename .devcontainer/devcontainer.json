@@ -1,0 +1,27 @@
+{
+    "name": "vit-test",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "vit-test",
+    "workspaceFolder": "/workspace",
+    "remoteUser": "ubuntu",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/bin/python",
+                "python.analysis.extraPaths": [
+                    "${workspaceFolder}"
+                ],
+                "python-envs.defaultEnvManager": "ms-python.python:system",
+                "python.autoComplete.extraPaths": [
+                    "${workspaceFolder}"
+                ],
+                "python.terminal.activateEnvInCurrentTerminal": false,
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    }
+}
